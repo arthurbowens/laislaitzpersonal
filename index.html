@@ -191,13 +191,20 @@ header.scrolled{padding:8px 0}
 .wa-float .ico{width:28px;height:28px}
 
 /* assistente */
-.as-fab{position:fixed;right:18px;bottom:90px;z-index:40;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 16px 34px -10px rgba(91,71,255,.55);border:1px solid var(--line);transition:transform .25s}
-.as-fab:hover{transform:translateY(-3px)}
-.as-fab .ph{position:relative;width:46px;height:46px;border-radius:50%;flex:none}
-.as-fab .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 15%}
-.as-fab .dot{position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:#2BD576;border:2px solid #fff}
-.as-fab span.t{font-size:.86rem;font-weight:500;line-height:1.25;text-align:left}
-.as-fab span.t small{display:block;font-weight:400;color:var(--soft);font-size:.72rem}
+.as-fab{position:fixed;right:18px;bottom:90px;z-index:40;display:flex;align-items:center;gap:12px;padding:7px 22px 7px 7px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 18px 40px -12px rgba(91,71,255,.55),0 0 0 1px var(--line);transition:transform .25s,box-shadow .25s;animation:asFloat 4s ease-in-out infinite}
+.as-fab:hover{transform:translateY(-4px);animation-play-state:paused;box-shadow:0 24px 46px -12px rgba(91,71,255,.65),0 0 0 1px var(--lilac)}
+@keyframes asFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.as-fab .ph{position:relative;width:52px;height:52px;border-radius:50%;flex:none;padding:2px;background:var(--grad)}
+.as-fab .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 15%;border:2px solid #fff}
+.as-fab .dot,.as-on i{position:relative;display:inline-block;width:9px;height:9px;border-radius:50%;background:#22C55E}
+.as-fab .dot{position:absolute;right:-1px;bottom:1px;width:14px;height:14px;border:2.5px solid #fff}
+.as-fab .dot::after,.as-on i::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #22C55E;animation:asPing 1.8s ease-out infinite}
+@keyframes asPing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.as-fab span.t{display:flex;flex-direction:column;gap:1px;font-size:.95rem;font-weight:600;line-height:1.2;text-align:left;letter-spacing:-.01em}
+.as-on{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:500;color:#16A34A}
+.as-top .as-on{color:#fff;opacity:.95}
+.as-top .as-on i{background:#4ADE80}.as-top .as-on i::after{border-color:#4ADE80}
+@media (prefers-reduced-motion:reduce){.as-fab,.as-fab .dot::after,.as-on i::after{animation:none}}
 .as-ov{position:fixed;inset:0;z-index:60;background:rgba(27,21,48,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:flex-end;padding:18px}
 .as-ov.open{display:flex}
 .as-box{width:min(400px,100%);height:min(640px,100%);background:var(--cream);border-radius:24px;box-shadow:0 30px 80px -20px rgba(27,21,48,.55);display:flex;flex-direction:column;overflow:hidden}
@@ -226,7 +233,7 @@ header.scrolled{padding:8px 0}
 .as-end .btn{padding:13px 20px;font-size:.95rem}
 .as-end button.again{font-size:.8rem;color:var(--soft);text-decoration:underline;padding:4px}
 @media (max-width:600px){
-  .as-fab{bottom:86px;padding:6px}.as-fab span.t{display:none}
+  .as-fab{bottom:86px;padding:6px 16px 6px 6px;gap:10px}.as-fab .ph{width:46px;height:46px}.as-fab span.t{font-size:.86rem}
   .as-ov{padding:0}.as-box{width:100%;height:100%;border-radius:0}
 }
 
@@ -479,15 +486,15 @@ header.scrolled{padding:8px 0}
 <a href="#" class="wa-float" data-wa aria-label="Falar no WhatsApp"><svg class="ico"><use href="#i-whatsapp"/></svg></a>
 
 <!-- ASSISTENTE -->
-<button type="button" class="as-fab" id="asFab" aria-label="Fale com a Lais - Assistente">
+<button type="button" class="as-fab" id="asFab" aria-label="Assistente Lais - online agora, abrir conversa">
   <span class="ph"><img src="assets/lais-2.jpg" alt=""><span class="dot"></span></span>
-  <span class="t">Fale comigo<small>Assistente da Lais</small></span>
+  <span class="t">Assistente Lais<span class="as-on"><i></i>Online agora</span></span>
 </button>
 <div class="as-ov" id="asOv">
   <div class="as-box" role="dialog" aria-modal="true" aria-labelledby="asTitle">
     <div class="as-top">
       <img src="assets/lais-2.jpg" alt="">
-      <div><strong id="asTitle">Assistente Lais Laitz</strong><p>Conversa rápida · Online</p></div>
+      <div><strong id="asTitle">Assistente Lais</strong><p class="as-on"><i></i>Sempre online</p></div>
       <button type="button" class="x" id="asClose" aria-label="Fechar assistente">✕</button>
     </div>
     <div class="as-feed" id="asFeed" role="log" aria-live="polite"></div>
