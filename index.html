@@ -54,7 +54,9 @@ h2 em,h1 em{font-style:normal;color:var(--violet);font-weight:600}
 /* header */
 header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s,padding .3s;padding:14px 0}
 header.scrolled .brand img{height:58px}
-header.scrolled{background:rgba(251,248,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:8px 0}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(251,248,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);opacity:0;transition:opacity .3s}
+header.scrolled::before{opacity:1}
+header.scrolled{padding:8px 0}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand img{height:72px;width:auto;transition:height .3s}
 .menu{display:flex;align-items:center;gap:34px;font-size:.95rem}
