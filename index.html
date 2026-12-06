@@ -190,6 +190,46 @@ header.scrolled{padding:8px 0}
 .wa-float:hover{transform:scale(1.08)}
 .wa-float .ico{width:28px;height:28px}
 
+/* assistente */
+.as-fab{position:fixed;right:18px;bottom:90px;z-index:40;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 16px 34px -10px rgba(91,71,255,.55);border:1px solid var(--line);transition:transform .25s}
+.as-fab:hover{transform:translateY(-3px)}
+.as-fab .ph{position:relative;width:46px;height:46px;border-radius:50%;flex:none}
+.as-fab .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 15%}
+.as-fab .dot{position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:#2BD576;border:2px solid #fff}
+.as-fab span.t{font-size:.86rem;font-weight:500;line-height:1.25;text-align:left}
+.as-fab span.t small{display:block;font-weight:400;color:var(--soft);font-size:.72rem}
+.as-ov{position:fixed;inset:0;z-index:60;background:rgba(27,21,48,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:flex-end;padding:18px}
+.as-ov.open{display:flex}
+.as-box{width:min(400px,100%);height:min(640px,100%);background:var(--cream);border-radius:24px;box-shadow:0 30px 80px -20px rgba(27,21,48,.55);display:flex;flex-direction:column;overflow:hidden}
+.as-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--grad);color:#fff}
+.as-top img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 15%;border:2px solid rgba(255,255,255,.7)}
+.as-top div{flex:1;line-height:1.3}
+.as-top strong{display:block;font-weight:600;font-size:.95rem}
+.as-top p{font-size:.76rem;opacity:.9}
+.as-top .x{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);font-size:1rem;line-height:1}
+.as-feed{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.as-msg{max-width:84%;padding:10px 14px;border-radius:18px;font-size:.92rem;line-height:1.5;white-space:pre-wrap;word-break:break-word;animation:asIn .25s ease}
+.as-msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.as-msg.user{background:var(--violet);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+@keyframes asIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.as-ctl{padding:12px 14px 14px;border-top:1px solid var(--line);background:#fff}
+.as-opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.as-opts button{padding:8px 14px;border-radius:999px;border:1px solid var(--lilac);color:var(--violet);font-size:.84rem;background:#fff;transition:background .2s}
+.as-opts button:hover{background:var(--mist)}
+.as-form{display:flex;gap:8px}
+.as-form input{flex:1;min-width:0;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--cream);font:inherit;font-size:.92rem;color:var(--ink);outline:none}
+.as-form input:focus{border-color:var(--violet)}
+.as-form button{padding:0 18px;border-radius:999px;background:var(--grad);color:#fff;font-weight:500;font-size:.88rem}
+.as-err{color:#C0264B;font-size:.78rem;margin:8px 4px 0}
+.as-prog{font-size:.72rem;color:var(--soft);margin:8px 4px 0}
+.as-end{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.as-end .btn{padding:13px 20px;font-size:.95rem}
+.as-end button.again{font-size:.8rem;color:var(--soft);text-decoration:underline;padding:4px}
+@media (max-width:600px){
+  .as-fab{bottom:86px;padding:6px}.as-fab span.t{display:none}
+  .as-ov{padding:0}.as-box{width:100%;height:100%;border-radius:0}
+}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
@@ -438,6 +478,23 @@ header.scrolled{padding:8px 0}
 
 <a href="#" class="wa-float" data-wa aria-label="Falar no WhatsApp"><svg class="ico"><use href="#i-whatsapp"/></svg></a>
 
+<!-- ASSISTENTE -->
+<button type="button" class="as-fab" id="asFab" aria-label="Fale com a Lais - Assistente">
+  <span class="ph"><img src="assets/lais-2.jpg" alt=""><span class="dot"></span></span>
+  <span class="t">Fale comigo<small>Assistente da Lais</small></span>
+</button>
+<div class="as-ov" id="asOv">
+  <div class="as-box" role="dialog" aria-modal="true" aria-labelledby="asTitle">
+    <div class="as-top">
+      <img src="assets/lais-2.jpg" alt="">
+      <div><strong id="asTitle">Assistente Lais Laitz</strong><p>Conversa rápida · Online</p></div>
+      <button type="button" class="x" id="asClose" aria-label="Fechar assistente">✕</button>
+    </div>
+    <div class="as-feed" id="asFeed" role="log" aria-live="polite"></div>
+    <div class="as-ctl" id="asCtl"></div>
+  </div>
+</div>
+
 <script>
 /* ===== CONFIGURE AQUI ===== */
 const WHATSAPP = "5515996557206";   // DDI + DDD + número, só dígitos
@@ -476,6 +533,88 @@ const track=document.getElementById('track');
 const step=()=>track.querySelector('.depo').offsetWidth+22;
 document.querySelector('.next').onclick=()=>track.scrollBy({left:step(),behavior:'smooth'});
 document.querySelector('.prev').onclick=()=>track.scrollBy({left:-step(),behavior:'smooth'});
+
+// assistente (anamnese rápida -> WhatsApp)
+(()=>{
+  const ov=document.getElementById('asOv'),feed=document.getElementById('asFeed'),ctl=document.getElementById('asCtl');
+  const num=(v)=>Number(String(v).replace(',','.'));
+  const STEPS=[
+    {k:'nome',label:'Nome',ph:'Seu nome',v:t=>t.trim().length<2?'Informe seu nome.':null},
+    {k:'idade',label:'Idade',ph:'Ex: 28',type:'number',v:t=>{const n=num(t);return !isFinite(n)||n<12||n>95?'Informe uma idade entre 12 e 95.':null}},
+    {k:'altura',label:'Altura',ph:'Ex: 165 (em cm)',type:'number',suf:' cm',v:t=>{const n=num(t);return !isFinite(n)||n<120||n>230?'Informe a altura em centímetros (120 a 230).':null}},
+    {k:'peso',label:'Peso',ph:'Ex: 68 (em kg)',type:'number',suf:' kg',v:t=>{const n=num(t);return !isFinite(n)||n<30||n>250?'Informe o peso em kg (30 a 250).':null}},
+    {k:'objetivo',label:'Objetivo',ph:'Qual o seu objetivo?',opts:['Emagrecer','Hipertrofia e definição','Ganhar força','Aliviar dores','Mais disposição','Outro'],other:['Outro'],v:t=>t.trim().length<2?'Escolha ou digite seu objetivo.':null},
+    {k:'experiencia',label:'Experiência com treino',ph:'Ex: Sim, há 1 ano',opts:['Ainda não treino','Menos de 3 meses','3 a 6 meses','6 a 12 meses','Mais de 1 ano'],v:t=>t.trim().length<2?'Conte se você já treina e há quanto tempo.':null},
+    {k:'modalidade',label:'Modalidade',ph:'Modalidade',opts:['Presencial','Online'],v:t=>t.trim().length<2?'Escolha a modalidade.':null},
+    {k:'local',label:'Local e horário',ph:'Ex: academia X, manhã',v:t=>t.trim().length<3?'Informe o local (ou "em casa") e o horário disponível.':null,skip:a=>a.modalidade==='Online'},
+    {k:'frequencia',label:'Frequência semanal',ph:'Ex: 3x',opts:['2x','3x','4x','5x ou mais'],v:t=>t.trim().length<1?'Escolha quantas vezes por semana.':null},
+    {k:'saude',label:'Dores, lesões ou restrições',ph:'Ex: Nenhuma, ou descreva',opts:['Nenhuma','Dor','Lesão','Outro'],other:['Dor','Lesão','Outro'],v:t=>t.trim().length<2?'Informe se há dores, lesões ou restrição médica.':null},
+    {k:'dificuldade',label:'Maior dificuldade',ph:'Sua maior dificuldade',opts:['Constância','Alimentação','Falta de tempo','Técnica nos exercícios','Motivação','Dores','Outro'],other:['Outro'],v:t=>t.trim().length<2?'Conte qual é a maior dificuldade.':null}
+  ];
+  const Q={
+    idade:a=>`Prazer, ${a.nome.split(' ')[0]}! 💜 Qual a sua idade?`,
+    altura:()=>'Qual a sua altura? Pode digitar em centímetros.',
+    peso:()=>'E o seu peso atual, em kg?',
+    objetivo:()=>'Qual o seu principal objetivo com o treino?',
+    experiencia:()=>'Você já treina? Há quanto tempo?',
+    modalidade:a=>`${a.nome.split(' ')[0]}, você prefere treino presencial ou online?`,
+    local:()=>'Onde você pretende treinar (academia/unidade) e qual horário você tem disponível?',
+    frequencia:()=>'Quantas vezes por semana você consegue treinar?',
+    saude:()=>'Tem alguma dor, lesão ou restrição médica que eu precise considerar?',
+    dificuldade:()=>'Por último: qual é a sua maior dificuldade hoje?'
+  };
+  let i=0,ans={},done=false,started=false;
+  const add=(role,text)=>{const d=document.createElement('div');d.className='as-msg '+role;d.textContent=text;feed.appendChild(d);feed.scrollTop=feed.scrollHeight};
+  const nextIndex=(from)=>{let n=from;while(n<STEPS.length&&STEPS[n].skip&&STEPS[n].skip(ans))n++;return n};
+  function render(){
+    ctl.innerHTML='';
+    if(done){
+      const msg=['Olá Lais! Vim pelo Assistente do site e quero começar a minha consultoria.','',...STEPS.filter(s=>ans[s.k]!=null).map(s=>`${s.label}: ${ans[s.k]}`)].join('\n');
+      const box=document.createElement('div');box.className='as-end';
+      const a=document.createElement('a');a.className='btn btn-primary';a.target='_blank';a.rel='noopener';
+      a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      a.innerHTML='<svg class="ico"><use href="#i-whatsapp"/></svg>Enviar para a Lais no WhatsApp';
+      const b=document.createElement('button');b.type='button';b.className='again';b.textContent='Recomeçar';b.onclick=begin;
+      box.append(a,b);ctl.appendChild(box);return;
+    }
+    const s=STEPS[i];
+    if(s.opts){
+      const w=document.createElement('div');w.className='as-opts';
+      s.opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;
+        b.onclick=()=>{if(s.other&&s.other.includes(o)){inp.value=o==='Outro'?'':o+': ';inp.focus();}else submit(o)};w.appendChild(b)});
+      ctl.appendChild(w);
+    }
+    const f=document.createElement('form');f.className='as-form';
+    const inp=document.createElement('input');inp.type=s.type||'text';inp.placeholder=s.ph;inp.setAttribute('aria-label',s.ph);if(s.type==='number')inp.inputMode='decimal',inp.step='any';
+    const sb=document.createElement('button');sb.type='submit';sb.textContent='Enviar';
+    f.append(inp,sb);f.onsubmit=e=>{e.preventDefault();submit(inp.value)};ctl.appendChild(f);
+    const err=document.createElement('p');err.className='as-err';err.hidden=true;ctl.appendChild(err);
+    const pr=document.createElement('p');pr.className='as-prog';pr.textContent=`Pergunta ${i+1} de ${STEPS.length}`;ctl.appendChild(pr);
+    ctl._err=err;setTimeout(()=>inp.focus({preventScroll:true}),50);
+  }
+  function submit(raw){
+    const s=STEPS[i],val=String(raw).trim(),e=s.v(val);
+    if(e){if(ctl._err){ctl._err.textContent=e;ctl._err.hidden=false}return}
+    const shown=s.suf?num(val)+s.suf:val;
+    ans[s.k]=shown;add('user',shown);
+    const n=nextIndex(i+1);
+    if(n>=STEPS.length){done=true;ctl.innerHTML='';setTimeout(()=>{add('bot',`Pronto, ${ans.nome.split(' ')[0]}! 🎉 Já tenho o essencial. Toque no botão abaixo para me enviar essas informações no WhatsApp e eu continuo a conversa por lá com você.`);render()},250);return}
+    i=n;ctl.innerHTML='';
+    setTimeout(()=>{add('bot',Q[STEPS[i].k](ans));render()},250);
+  }
+  function begin(){
+    started=true;done=false;i=0;ans={};feed.innerHTML='';
+    add('bot','Oi! Sou a Lais 💜 Vou te fazer algumas perguntas rápidas para te conhecer melhor e entender o treino ideal para o seu objetivo.');
+    add('bot','Para começar: como você se chama?');
+    render();
+  }
+  const open=()=>{ov.classList.add('open');document.body.style.overflow='hidden';if(!started)begin();else{feed.scrollTop=feed.scrollHeight}};
+  const close=()=>{ov.classList.remove('open');document.body.style.overflow=''};
+  document.getElementById('asFab').onclick=open;
+  document.getElementById('asClose').onclick=close;
+  ov.addEventListener('click',e=>{if(e.target===ov)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))close()});
+})();
 </script>
 </body>
 </html>
